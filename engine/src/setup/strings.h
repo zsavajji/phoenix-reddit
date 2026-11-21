@@ -1,0 +1,281 @@
+// The setup page's text, one block per language, in the order of kLangCodes (en first: the fallback).
+//
+// Two kinds of string, by the id's comment:
+//   H  HTML: inserted raw into the page; may hold tags and entities and must be valid HTML.
+//   P  plain: goes through html() escaping, or into a notice box (which escapes); must not contain
+//      '<', '>' or '&'. Apostrophes are fine.
+// "%1" is where a value goes in (see fill() in server.cpp).
+// Reddit's own site is English only, so the labels to look for there ("create another app",
+// "installed app", "redirect uri", "client id") stay English in every language.
+#pragma once
+
+namespace phx::setup {
+
+enum Str {
+    kTitle,         // P
+    kSignedAs,      // P, %1 = the user name
+    kKeyHead,       // P
+    kKeyHowto,      // H, %1 = the redirect uri
+    kKeyLabel,      // P
+    kKeySavedNote,  // P
+    kSave,          // P
+    kSigninHead,    // P
+    kKeyFirst,      // P
+    kSigninButton,  // P
+    kSigninNote,    // H, %1 = the redirect uri
+    kPasteHead,     // P
+    kPasteHowto,    // P
+    kAddressLabel,  // P
+    kFinishButton,  // P
+    kDenied,        // P
+    kRefused,       // P, %1 = Reddit's error code
+    kNoCode,        // P
+    kSignedInPlain, // P
+    kFailedHead,    // P
+    kSignedHead,    // P
+    kBack,          // P
+    kEnterKey,      // P
+    kKeySaved,      // P
+    kStrCount
+};
+
+inline constexpr const char *kLangCodes[] = {"en", "it", "fr", "de", "pl", "ru", "hi", "vi", "id"};
+
+inline constexpr const char *kText[9][kStrCount] = {
+    {   // en
+        "Phoenix for Reddit \xE2\x80\x94 setup",
+        "Signed in as u/%1",
+        "1. API key",
+        "Reddit needs to know which app is asking. To get a key: sign in at reddit.com, open <code>reddit.com/prefs/apps</code>, press &ldquo;create another app&rdquo;, give it any name, choose the type <b>installed app</b>, and set the redirect uri to exactly <code>%1</code>. Then copy the short code under the app's name (the client id) here.",
+        "API key",
+        "A key is saved. Enter a new one to replace it.",
+        "Save",
+        "2. Sign in",
+        "Save an API key first.",
+        "Sign in with Reddit",
+        "After you allow access, Reddit sends the browser to an address starting with <code>%1</code>. On the BlackBerry itself, that finishes the sign-in. On a computer or another phone that page does not load, and that is expected: go on to step 3.",
+        "3. Signing in from another device",
+        "Copy the whole address of the page that did not load, from the browser's address bar, and paste it here.",
+        "Address",
+        "Finish sign-in",
+        "Reddit says access was denied. Nothing was changed.",
+        "Reddit refused the sign-in: %1",
+        "That address has no sign-in code in it. Copy the whole address of the page Reddit sent you to, from the address bar.",
+        "Signed in.",
+        "Sign-in failed",
+        "Signed in",
+        "Back to the setup page",
+        "Enter a key.",
+        "The key was saved.",
+    },
+    {   // it
+        "Phoenix for Reddit \xE2\x80\x94 configurazione",
+        "Accesso come u/%1",
+        "1. Chiave API",
+        "Reddit deve sapere quale app lo sta chiedendo. Per ottenere una chiave: accedi su reddit.com, apri <code>reddit.com/prefs/apps</code>, premi &ldquo;create another app&rdquo;, dagli un nome qualsiasi, scegli il tipo <b>installed app</b> e imposta il redirect uri esattamente su <code>%1</code>. Poi copia qui il codice breve sotto il nome dell'app (il client id).",
+        "Chiave API",
+        "Una chiave è salvata. Inseriscine una nuova per sostituirla.",
+        "Salva",
+        "2. Accedi",
+        "Salva prima una chiave API.",
+        "Accedi con Reddit",
+        "Dopo che hai consentito l'accesso, Reddit porta il browser a un indirizzo che inizia con <code>%1</code>. Sul BlackBerry stesso, questo completa l'accesso. Su un computer o su un altro telefono quella pagina non si carica, ed è normale: passa al punto 3.",
+        "3. Accesso da un altro dispositivo",
+        "Copia l'indirizzo completo della pagina che non si è caricata, dalla barra degli indirizzi del browser, e incollalo qui.",
+        "Indirizzo",
+        "Completa l'accesso",
+        "Reddit dice che l'accesso è stato negato. Non è cambiato nulla.",
+        "Reddit ha rifiutato l'accesso: %1",
+        "Questo indirizzo non contiene un codice di accesso. Copia l'indirizzo completo della pagina a cui Reddit ti ha portato, dalla barra degli indirizzi.",
+        "Accesso effettuato.",
+        "Accesso non riuscito",
+        "Accesso effettuato",
+        "Torna alla pagina di configurazione",
+        "Inserisci una chiave.",
+        "La chiave è stata salvata.",
+    },
+    {   // fr
+        "Phoenix for Reddit \xE2\x80\x94 configuration",
+        "Connecté en tant que u/%1",
+        "1. Clé API",
+        "Reddit doit savoir quelle application fait la demande. Pour obtenir une clé : connectez-vous sur reddit.com, ouvrez <code>reddit.com/prefs/apps</code>, appuyez sur &ldquo;create another app&rdquo;, donnez-lui un nom au choix, choisissez le type <b>installed app</b> et définissez le redirect uri exactement sur <code>%1</code>. Copiez ensuite ici le court code sous le nom de l'application (le client id).",
+        "Clé API",
+        "Une clé est enregistrée. Saisissez-en une nouvelle pour la remplacer.",
+        "Enregistrer",
+        "2. Se connecter",
+        "Enregistrez d'abord une clé API.",
+        "Se connecter avec Reddit",
+        "Une fois l'accès autorisé, Reddit envoie le navigateur vers une adresse commençant par <code>%1</code>. Sur le BlackBerry lui-même, cela termine la connexion. Sur un ordinateur ou un autre téléphone, cette page ne se charge pas, ce qui est normal : passez à l'étape 3.",
+        "3. Se connecter depuis un autre appareil",
+        "Copiez l'adresse complète de la page qui ne s'est pas chargée, depuis la barre d'adresse du navigateur, et collez-la ici.",
+        "Adresse",
+        "Terminer la connexion",
+        "Reddit indique que l'accès a été refusé. Rien n'a été modifié.",
+        "Reddit a refusé la connexion : %1",
+        "Cette adresse ne contient aucun code de connexion. Copiez l'adresse complète de la page vers laquelle Reddit vous a envoyé, depuis la barre d'adresse.",
+        "Connecté.",
+        "Échec de la connexion",
+        "Connecté",
+        "Retour à la page de configuration",
+        "Saisissez une clé.",
+        "La clé a été enregistrée.",
+    },
+    {   // de
+        "Phoenix for Reddit \xE2\x80\x94 Einrichtung",
+        "Angemeldet als u/%1",
+        "1. API-Schlüssel",
+        "Reddit muss wissen, welche App anfragt. So bekommst du einen Schlüssel: Melde dich auf reddit.com an, öffne <code>reddit.com/prefs/apps</code>, tippe auf &ldquo;create another app&rdquo;, gib einen beliebigen Namen ein, wähle den Typ <b>installed app</b> und setze den redirect uri genau auf <code>%1</code>. Kopiere dann den kurzen Code unter dem App-Namen (die client id) hierher.",
+        "API-Schlüssel",
+        "Ein Schlüssel ist gespeichert. Gib einen neuen ein, um ihn zu ersetzen.",
+        "Speichern",
+        "2. Anmelden",
+        "Speichere zuerst einen API-Schlüssel.",
+        "Mit Reddit anmelden",
+        "Nachdem du den Zugriff erlaubt hast, leitet Reddit den Browser zu einer Adresse weiter, die mit <code>%1</code> beginnt. Auf dem BlackBerry selbst ist die Anmeldung damit abgeschlossen. Auf einem Computer oder einem anderen Telefon lädt diese Seite nicht, das ist normal: Weiter mit Schritt 3.",
+        "3. Anmeldung von einem anderen Gerät",
+        "Kopiere die vollständige Adresse der Seite, die nicht geladen wurde, aus der Adressleiste des Browsers und füge sie hier ein.",
+        "Adresse",
+        "Anmeldung abschließen",
+        "Reddit meldet, dass der Zugriff verweigert wurde. Es wurde nichts geändert.",
+        "Reddit hat die Anmeldung abgelehnt: %1",
+        "Diese Adresse enthält keinen Anmeldecode. Kopiere die vollständige Adresse der Seite, zu der Reddit dich weitergeleitet hat, aus der Adressleiste.",
+        "Angemeldet.",
+        "Anmeldung fehlgeschlagen",
+        "Angemeldet",
+        "Zurück zur Einrichtungsseite",
+        "Gib einen Schlüssel ein.",
+        "Der Schlüssel wurde gespeichert.",
+    },
+    {   // pl
+        "Phoenix for Reddit \xE2\x80\x94 konfiguracja",
+        "Zalogowano jako u/%1",
+        "1. Klucz API",
+        "Reddit musi wiedzieć, która aplikacja o to prosi. Aby zdobyć klucz: zaloguj się na reddit.com, otwórz <code>reddit.com/prefs/apps</code>, naciśnij &ldquo;create another app&rdquo;, wpisz dowolną nazwę, wybierz typ <b>installed app</b> i ustaw redirect uri dokładnie na <code>%1</code>. Następnie skopiuj tutaj krótki kod pod nazwą aplikacji (client id).",
+        "Klucz API",
+        "Klucz jest zapisany. Wpisz nowy, aby go zastąpić.",
+        "Zapisz",
+        "2. Zaloguj się",
+        "Najpierw zapisz klucz API.",
+        "Zaloguj się przez Reddit",
+        "Gdy zezwolisz na dostęp, Reddit przekieruje przeglądarkę na adres zaczynający się od <code>%1</code>. Na samym BlackBerry to kończy logowanie. Na komputerze lub innym telefonie ta strona się nie załaduje i tak ma być: przejdź do kroku 3.",
+        "3. Logowanie z innego urządzenia",
+        "Skopiuj cały adres strony, która się nie załadowała, z paska adresu przeglądarki i wklej go tutaj.",
+        "Adres",
+        "Zakończ logowanie",
+        "Reddit informuje, że odmówiono dostępu. Nic nie zostało zmienione.",
+        "Reddit odrzucił logowanie: %1",
+        "Ten adres nie zawiera kodu logowania. Skopiuj z paska adresu cały adres strony, na którą przekierował cię Reddit.",
+        "Zalogowano.",
+        "Logowanie nie powiodło się",
+        "Zalogowano",
+        "Wróć do strony konfiguracji",
+        "Wpisz klucz.",
+        "Klucz został zapisany.",
+    },
+    {   // ru
+        "Phoenix for Reddit \xE2\x80\x94 настройка",
+        "Вы вошли как u/%1",
+        "1. Ключ API",
+        "Reddit должен знать, какое приложение делает запрос. Чтобы получить ключ: войдите на reddit.com, откройте <code>reddit.com/prefs/apps</code>, нажмите &ldquo;create another app&rdquo;, введите любое имя, выберите тип <b>installed app</b> и укажите redirect uri ровно <code>%1</code>. Затем скопируйте сюда короткий код под названием приложения (client id).",
+        "Ключ API",
+        "Ключ сохранён. Введите новый, чтобы заменить его.",
+        "Сохранить",
+        "2. Вход",
+        "Сначала сохраните ключ API.",
+        "Войти через Reddit",
+        "После того как вы разрешите доступ, Reddit перенаправит браузер на адрес, начинающийся с <code>%1</code>. На самом BlackBerry это завершает вход. На компьютере или другом телефоне эта страница не загрузится, так и должно быть: переходите к шагу 3.",
+        "3. Вход с другого устройства",
+        "Скопируйте полный адрес страницы, которая не загрузилась, из адресной строки браузера и вставьте его сюда.",
+        "Адрес",
+        "Завершить вход",
+        "Reddit сообщает, что в доступе отказано. Ничего не изменилось.",
+        "Reddit отклонил вход: %1",
+        "В этом адресе нет кода входа. Скопируйте из адресной строки полный адрес страницы, на которую вас перенаправил Reddit.",
+        "Вы вошли.",
+        "Не удалось войти",
+        "Вы вошли",
+        "Назад на страницу настройки",
+        "Введите ключ.",
+        "Ключ сохранён.",
+    },
+    {   // hi
+        "Phoenix for Reddit \xE2\x80\x94 सेटअप",
+        "u/%1 के रूप में साइन इन हैं",
+        "1. API कुंजी",
+        "Reddit को जानना होता है कि कौन सा ऐप अनुरोध कर रहा है। कुंजी पाने के लिए: reddit.com पर साइन इन करें, <code>reddit.com/prefs/apps</code> खोलें, &ldquo;create another app&rdquo; दबाएं, कोई भी नाम दें, प्रकार <b>installed app</b> चुनें, और redirect uri ठीक <code>%1</code> रखें। फिर ऐप के नाम के नीचे दिया छोटा कोड (client id) यहां कॉपी करें।",
+        "API कुंजी",
+        "एक कुंजी सेव है। बदलने के लिए नई कुंजी डालें।",
+        "सेव करें",
+        "2. साइन इन",
+        "पहले एक API कुंजी सेव करें।",
+        "Reddit से साइन इन करें",
+        "एक्सेस की अनुमति देने के बाद Reddit ब्राउज़र को <code>%1</code> से शुरू होने वाले पते पर भेजता है। BlackBerry पर ही इससे साइन-इन पूरा हो जाता है। कंप्यूटर या किसी दूसरे फ़ोन पर वह पेज नहीं खुलता, और यह सामान्य है: चरण 3 पर जाएं।",
+        "3. किसी दूसरे डिवाइस से साइन इन",
+        "जो पेज नहीं खुला, उसका पूरा पता ब्राउज़र की एड्रेस बार से कॉपी करें और यहां पेस्ट करें।",
+        "पता",
+        "साइन-इन पूरा करें",
+        "Reddit के अनुसार एक्सेस अस्वीकार कर दिया गया। कुछ नहीं बदला।",
+        "Reddit ने साइन-इन अस्वीकार कर दिया: %1",
+        "इस पते में साइन-इन कोड नहीं है। एड्रेस बार से उस पेज का पूरा पता कॉपी करें जहां Reddit ने आपको भेजा था।",
+        "साइन इन हो गया।",
+        "साइन-इन नहीं हो सका",
+        "साइन इन हो गया",
+        "सेटअप पेज पर वापस जाएं",
+        "कुंजी डालें।",
+        "कुंजी सेव हो गई।",
+    },
+    {   // vi
+        "Phoenix for Reddit \xE2\x80\x94 thiết lập",
+        "Đã đăng nhập là u/%1",
+        "1. Khóa API",
+        "Reddit cần biết ứng dụng nào đang yêu cầu. Để lấy khóa: đăng nhập tại reddit.com, mở <code>reddit.com/prefs/apps</code>, nhấn &ldquo;create another app&rdquo;, đặt tên tùy ý, chọn loại <b>installed app</b> và đặt redirect uri chính xác là <code>%1</code>. Sau đó sao chép mã ngắn dưới tên ứng dụng (client id) vào đây.",
+        "Khóa API",
+        "Đã lưu một khóa. Nhập khóa mới để thay thế.",
+        "Lưu",
+        "2. Đăng nhập",
+        "Hãy lưu khóa API trước.",
+        "Đăng nhập bằng Reddit",
+        "Sau khi bạn cho phép truy cập, Reddit sẽ chuyển trình duyệt đến một địa chỉ bắt đầu bằng <code>%1</code>. Trên chính BlackBerry, bước này hoàn tất việc đăng nhập. Trên máy tính hoặc điện thoại khác, trang đó không tải được, và đó là điều bình thường: hãy chuyển sang bước 3.",
+        "3. Đăng nhập từ thiết bị khác",
+        "Sao chép toàn bộ địa chỉ của trang không tải được từ thanh địa chỉ của trình duyệt, rồi dán vào đây.",
+        "Địa chỉ",
+        "Hoàn tất đăng nhập",
+        "Reddit báo rằng quyền truy cập bị từ chối. Không có gì thay đổi.",
+        "Reddit đã từ chối đăng nhập: %1",
+        "Địa chỉ này không có mã đăng nhập. Hãy sao chép toàn bộ địa chỉ của trang mà Reddit đã chuyển bạn đến, từ thanh địa chỉ.",
+        "Đã đăng nhập.",
+        "Đăng nhập không thành công",
+        "Đã đăng nhập",
+        "Quay lại trang thiết lập",
+        "Hãy nhập một khóa.",
+        "Đã lưu khóa.",
+    },
+    {   // id
+        "Phoenix for Reddit \xE2\x80\x94 penyiapan",
+        "Masuk sebagai u/%1",
+        "1. Kunci API",
+        "Reddit perlu tahu aplikasi mana yang meminta. Untuk mendapatkan kunci: masuk di reddit.com, buka <code>reddit.com/prefs/apps</code>, tekan &ldquo;create another app&rdquo;, beri nama apa saja, pilih tipe <b>installed app</b>, lalu atur redirect uri persis ke <code>%1</code>. Setelah itu salin kode pendek di bawah nama aplikasi (client id) ke sini.",
+        "Kunci API",
+        "Sebuah kunci sudah disimpan. Masukkan yang baru untuk menggantinya.",
+        "Simpan",
+        "2. Masuk",
+        "Simpan kunci API terlebih dahulu.",
+        "Masuk dengan Reddit",
+        "Setelah kamu mengizinkan akses, Reddit mengarahkan browser ke alamat yang diawali <code>%1</code>. Di BlackBerry itu sendiri, ini menyelesaikan proses masuk. Di komputer atau ponsel lain, halaman itu tidak terbuka, dan itu wajar: lanjut ke langkah 3.",
+        "3. Masuk dari perangkat lain",
+        "Salin seluruh alamat halaman yang tidak terbuka dari bilah alamat browser, lalu tempel di sini.",
+        "Alamat",
+        "Selesaikan proses masuk",
+        "Reddit menyatakan akses ditolak. Tidak ada yang diubah.",
+        "Reddit menolak proses masuk: %1",
+        "Alamat ini tidak memuat kode masuk. Salin seluruh alamat halaman tujuan pengalihan dari Reddit, dari bilah alamat.",
+        "Berhasil masuk.",
+        "Gagal masuk",
+        "Berhasil masuk",
+        "Kembali ke halaman penyiapan",
+        "Masukkan kunci.",
+        "Kunci telah disimpan.",
+    },
+};
+
+}  // namespace phx::setup
