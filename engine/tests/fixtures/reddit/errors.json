@@ -1,0 +1,63 @@
+{
+  "ratelimit": {
+    "json": {
+      "errors": [
+        [
+          "RATELIMIT",
+          "you are doing that too much. try again in 9 minutes.",
+          "ratelimit"
+        ]
+      ]
+    }
+  },
+  "two": {
+    "json": {
+      "errors": [
+        [
+          "SUBREDDIT_NOEXIST",
+          "that subreddit doesn't exist",
+          "sr"
+        ],
+        [
+          "NO_TEXT",
+          "we need something here",
+          "title"
+        ]
+      ]
+    }
+  },
+  "private": {
+    "reason": "private",
+    "message": "Forbidden",
+    "error": 403
+  },
+  "quarantined": {
+    "reason": "quarantined",
+    "quarantine_message_html": "<!-- SC_OFF --><div class=\"md\"><p>This community is quarantined.</p>\n</div><!-- SC_ON -->",
+    "message": "Forbidden",
+    "quarantine_message": "This community is quarantined.",
+    "error": 403
+  },
+  "gold_only": {
+    "reason": "gold_only",
+    "message": "Forbidden",
+    "error": 403
+  },
+  "banned": {
+    "reason": "banned",
+    "message": "Not Found",
+    "error": 404
+  },
+  "not_found": {
+    "message": "Not Found",
+    "error": 404
+  },
+  "unauthorized": {
+    "message": "Unauthorized",
+    "error": 401
+  },
+  "too_many": {
+    "message": "Too Many Requests",
+    "error": 429
+  }
+}
