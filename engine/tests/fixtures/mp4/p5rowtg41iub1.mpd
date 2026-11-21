@@ -1,0 +1,36 @@
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" mediaPresentationDuration="PT14.100000381S" minBufferTime="PT4S" profiles="urn:mpeg:dash:profile:isoff-on-demand:2011" type="static" xsi:schemaLocation="urn:mpeg:dash:schema:mpd:2011 DASH-MPD.xsd">
+  <Period duration="PT14.100000381S" id="0">
+    <AdaptationSet contentType="video" id="0" maxFrameRate="15360/512" maxHeight="720" maxWidth="886" par="16:13" sar="1:1" segmentAlignment="true" startWithSAP="1" subsegmentAlignment="true" subsegmentStartsWithSAP="1">
+      <Representation bandwidth="45411" codecs="avc1.4d401e" frameRate="15360/512" height="220" id="1" mimeType="video/mp4" width="270">
+        <BaseURL>DASH_220.mp4</BaseURL>
+        <SegmentBase indexRange="845-924" timescale="15360">
+          <Initialization range="0-844" />
+        </SegmentBase>
+      </Representation>
+      <Representation bandwidth="52613" codecs="avc1.4d401e" frameRate="15360/512" height="270" id="2" mimeType="video/mp4" width="332">
+        <BaseURL>DASH_270.mp4</BaseURL>
+        <SegmentBase indexRange="845-924" timescale="15360">
+          <Initialization range="0-844" />
+        </SegmentBase>
+      </Representation>
+      <Representation bandwidth="80010" codecs="avc1.4d401e" frameRate="15360/512" height="360" id="3" mimeType="video/mp4" width="444">
+        <BaseURL>DASH_360.mp4</BaseURL>
+        <SegmentBase indexRange="847-926" timescale="15360">
+          <Initialization range="0-846" />
+        </SegmentBase>
+      </Representation>
+      <Representation bandwidth="120753" codecs="avc1.4d401f" frameRate="15360/512" height="480" id="4" mimeType="video/mp4" width="592">
+        <BaseURL>DASH_480.mp4</BaseURL>
+        <SegmentBase indexRange="846-925" timescale="15360">
+          <Initialization range="0-845" />
+        </SegmentBase>
+      </Representation>
+      <Representation bandwidth="223536" codecs="avc1.4d401f" frameRate="15360/512" height="720" id="5" mimeType="video/mp4" width="886">
+        <BaseURL>DASH_720.mp4</BaseURL>
+        <SegmentBase indexRange="847-926" timescale="15360">
+          <Initialization range="0-846" />
+        </SegmentBase>
+      </Representation>
+    </AdaptationSet>
+  </Period>
+</MPD>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-made in the style of older v.redd.it manifests: no contentType, extension-less BaseURLs,
+     audio named "audio", an HEVC rendition the phone cannot decode. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" minBufferTime="PT1.500S" type="static" mediaPresentationDuration="PT1H2M3.5S" profiles="urn:mpeg:dash:profile:isoff-on-demand:2011">
+ <Period duration="PT1H2M3.5S">
+  <AdaptationSet segmentAlignment="true" maxWidth="1280" maxHeight="720" maxFrameRate="30" par="16:9" lang="und" subsegmentAlignment="true" subsegmentStartsWithSAP="1">
+   <Representation id="VIDEO-1" mimeType="video/mp4" codecs="avc1.4d401f" width="1280" height="720" frameRate="30" sar="1:1" startWithSAP="1" bandwidth="2412339">
+    <BaseURL>DASH_720</BaseURL>
+    <SegmentBase indexRangeExact="true" indexRange="910-1005"><Initialization range="0-909"/></SegmentBase>
+   </Representation>
+   <Representation id="VIDEO-2" mimeType="video/mp4" codecs="avc1.4d401e" width="854" height="480" frameRate="30" sar="1:1" startWithSAP="1" bandwidth="1203874">
+    <BaseURL>DASH_480</BaseURL>
+   </Representation>
+   <Representation id="VIDEO-3" mimeType="video/mp4" codecs="hvc1.1.6.L93.90" width="1920" height="1080" bandwidth="3000000">
+    <BaseURL>HEVC_1080.mp4</BaseURL>
+   </Representation>
+  </AdaptationSet>
+  <AdaptationSet segmentAlignment="true" subsegmentAlignment="true" subsegmentStartsWithSAP="1">
+   <Representation id="AUDIO-1" mimeType="audio/mp4" codecs="mp4a.40.2" audioSamplingRate="48000" startWithSAP="1" bandwidth="130475">
+    <AudioChannelConfiguration schemeIdUri="urn:mpeg:dash:23003:3:audio_channel_configuration:2011" value="2"/>
+    <BaseURL>audio</BaseURL>
+   </Representation>
+   <Representation id="AUDIO-2" mimeType="audio/mp4" codecs="opus" bandwidth="96000">
+    <BaseURL>DASH_audio.mp4</BaseURL>
+   </Representation>
+  </AdaptationSet>
+ </Period>
+</MPD>

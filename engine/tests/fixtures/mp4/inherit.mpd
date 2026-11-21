@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Hand-made: attributes inherited from the AdaptationSet, both quote styles, entities,
+     BaseURLs at every level, a CDATA BaseURL, a namespace prefix, a second Period. -->
+<dash:MPD xmlns:dash='urn:mpeg:dash:schema:mpd:2011' type="static" mediaPresentationDuration='PT1M2.5S'>
+  <dash:BaseURL>https://cdn.example.com/v/abc/</dash:BaseURL>
+  <dash:Period id="0">
+    <dash:BaseURL>../media/</dash:BaseURL>
+    <dash:AdaptationSet mimeType='video/mp4' codecs="avc1.4d401f" width='640' height="360">
+      <dash:Representation id="1" bandwidth='800000'>
+        <dash:BaseURL>DASH_360.mp4?a=1&amp;b=2</dash:BaseURL>
+      </dash:Representation>
+      <dash:Representation id="2" bandwidth="1600000" width="1280" height='720'>
+        <dash:BaseURL>  https://other.example.net/x/DASH_720.mp4  </dash:BaseURL>
+      </dash:Representation>
+      <dash:Representation id='3' bandwidth="400000" height="240" width="426" codecs='avc1.42c01e'>
+        <dash:BaseURL><![CDATA[sub/./DASH_240.mp4]]></dash:BaseURL>
+      </dash:Representation>
+      <dash:Representation id="4" bandwidth="300000">
+        <dash:SegmentTemplate media="seg_$Number$.m4s" initialization="init.mp4"/>
+      </dash:Representation>
+    </dash:AdaptationSet>
+    <dash:AdaptationSet contentType="audio" codecs="mp4a.40.2">
+      <dash:BaseURL>/root/audio&#47;</dash:BaseURL>
+      <dash:Representation id="5" bandwidth="64000"><dash:BaseURL>a64.mp4</dash:BaseURL></dash:Representation>
+      <dash:Representation id="6" bandwidth="128000"/>
+    </dash:AdaptationSet>
+  </dash:Period>
+  <dash:Period id="1">
+    <dash:AdaptationSet contentType="video" codecs="avc1.4d401f">
+      <dash:Representation bandwidth="1" height="100"><dash:BaseURL>second_period.mp4</dash:BaseURL></dash:Representation>
+    </dash:AdaptationSet>
+  </dash:Period>
+</dash:MPD>
