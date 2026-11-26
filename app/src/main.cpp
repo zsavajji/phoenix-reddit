@@ -11,6 +11,7 @@
 #include <QTranslator>
 #include <QtDeclarative>
 
+#include "Checker.h"
 #include "EngineLink.h"
 #include "Opener.h"
 #include "Prefs.h"
@@ -66,6 +67,8 @@ Q_DECL_EXPORT int main(int argc, char **argv)
     EngineLink engine(&app);
     Thumbs thumbs(&engine, &app);
     Prefs prefs(&app);
+    // Early, before anything runs the event loop: an invocation that started the app waits for it.
+    Checker checker(&prefs, &app);
     Opener opener(&app);
     Session session(&engine, &app);
     Router router(&app);
@@ -90,6 +93,7 @@ Q_DECL_EXPORT int main(int argc, char **argv)
     shared->setContextProperty("opener", &opener);
     shared->setContextProperty("session", &session);
     shared->setContextProperty("router", &router);
+    shared->setContextProperty("checker", &checker);
     // The package's version, for About.
     shared->setContextProperty("appVersion", bb::ApplicationInfo().version());
     AbstractPane *root = document->createRootObject<AbstractPane>();
@@ -101,6 +105,7 @@ Q_DECL_EXPORT int main(int argc, char **argv)
     app.setScene(root);
     checkDocuments(app);
     engine.start();
+    checker.resume();
     const int rc = Application::exec();
     app.setScene(0);
     return rc;

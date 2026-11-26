@@ -16,6 +16,8 @@ TabbedPane {
     property variant routes
     // The account's icon, as a cached file, for the active frame.
     property string coverIcon: ""
+    // The new-messages notification was tapped and the Inbox is not on screen for it yet.
+    property bool inboxAsked: false
 
     function refreshCoverIcon() {
         root.coverIcon = session.iconUrl != "" ? thumbs.file(session.iconUrl) : "";
@@ -93,6 +95,25 @@ TabbedPane {
     // The Subreddits tab to the front, for the page that waits to be shown (a changed subscription).
     function tabShown() {
         router.tab(root.activeTab == subsTab ? "subs" : (root.activeTab == inboxTab ? "inbox" : "other"));
+    }
+
+    // A tap on the notification: the Inbox tab to the front, loaded afresh. At a cold start the
+    // account is not known yet, and the tab waits for it.
+    function askInbox() {
+        root.inboxAsked = true;
+        root.showAskedInbox();
+    }
+
+    function showAskedInbox() {
+        if (!root.inboxAsked || session.state != "in") {
+            return;
+        }
+        root.inboxAsked = false;
+        if (root.activeTab == inboxTab) {
+            root.tabShown();
+        } else {
+            root.activeTab = inboxTab;   // onActiveTabChanged tells it
+        }
     }
 
     function delegateFailed(message) {
@@ -337,6 +358,8 @@ TabbedPane {
         router.popRequested.connect(root.popPage);
         thumbs.ready.connect(root.onCoverThumb);
         session.changed.connect(root.refreshCoverIcon);
+        session.changed.connect(root.showAskedInbox);
+        checker.openInbox.connect(root.askInbox);
         root.refreshCoverIcon();
         Application.setCover(activeFrame);
     }

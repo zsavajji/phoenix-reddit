@@ -130,10 +130,15 @@ Sheet {
         }
     }
 
+    function onCheckFailed() {
+        router.say(qsTr("Could not set the check"));
+    }
+
     function show() {
         session.modal = true;
         engine.reply.connect(sheet.onReply);
         engine.event.connect(sheet.onEvent);
+        checker.failed.connect(sheet.onCheckFailed);
         field.text = "";
         sheet.keyHidden = session.clientId != "";
         sheet.filling = true;
@@ -142,6 +147,13 @@ Sheet {
         textSize.selectedIndex = size < 0 ? 0 : (size > 0 ? 2 : 1);
         var h = prefs.get("videoHeight", 480);
         quality.selectedIndex = h == 360 ? 0 : (h == 720 ? 2 : 1);
+        var every = prefs.get("checkMinutes", 0);
+        checkEvery.selectedIndex = 0;
+        for (var i = 0; i < checkEvery.count(); i ++) {
+            if (checkEvery.at(i).value == every) {
+                checkEvery.selectedIndex = i;
+            }
+        }
         sheet.filling = false;
         sheet.cacheReq = engine.request("cache", {});
         sheet.open();
@@ -157,6 +169,10 @@ Sheet {
         try {
             engine.event.disconnect(sheet.onEvent);
         } catch (e1) {
+        }
+        try {
+            checker.failed.disconnect(sheet.onCheckFailed);
+        } catch (e2) {
         }
         sheet.destroy();
     }
@@ -412,6 +428,54 @@ Sheet {
                                 prefs.set("videoHeight", quality.selectedValue);
                             }
                         }
+                    }
+                }
+                Header {
+                    title: qsTr("Notifications")
+                }
+                Container {
+                    horizontalAlignment: HorizontalAlignment.Fill
+                    leftPadding: ui.du(2)
+                    rightPadding: ui.du(2)
+                    topPadding: ui.du(1)
+                    bottomPadding: ui.du(2)
+                    DropDown {
+                        id: checkEvery
+                        title: qsTr("Check for new messages")
+                        Option {
+                            text: qsTr("No")
+                            value: 0
+                        }
+                        Option {
+                            text: qsTr("Every 30 minutes")
+                            value: 30
+                        }
+                        Option {
+                            text: qsTr("Every hour")
+                            value: 60
+                        }
+                        Option {
+                            text: qsTr("Every 2 hours")
+                            value: 120
+                        }
+                        Option {
+                            text: qsTr("Every 4 hours")
+                            value: 240
+                        }
+                        onSelectedIndexChanged: {
+                            if (!sheet.filling && checkEvery.selectedIndex >= 0) {
+                                prefs.set("checkMinutes", checkEvery.selectedValue);
+                                checker.apply(checkEvery.selectedValue);
+                            }
+                        }
+                    }
+                    Label {
+                        text: qsTr("Replies, mentions and private messages. Reddit Chat is not included.")
+                        textFormat: TextFormat.Plain
+                        multiline: true
+                        topMargin: ui.du(1.5)
+                        textStyle.base: SystemDefaults.TextStyles.SmallText
+                        textStyle.color: Color.create("#969696")
                     }
                 }
                 Header {

@@ -1122,14 +1122,6 @@ Page {
             }
         }
         Label {
-            visible: page.phase == "empty" && !page.needsSetup
-            text: page.emptyText()
-            textFormat: TextFormat.Plain
-            horizontalAlignment: HorizontalAlignment.Center
-            topMargin: ui.du(4)
-            textStyle.color: Color.create("#969696")
-        }
-        Label {
             visible: page.phase == "idle" && !page.needsSetup
             text: qsTr("Type what to look for, then press Enter.")
             textFormat: TextFormat.Plain
@@ -1224,6 +1216,15 @@ Page {
                 verticalAlignment: VerticalAlignment.Center
                 preferredWidth: ui.du(8)
                 preferredHeight: ui.du(8)
+            }
+            // Nothing to show: in the middle, like the spinner.
+            Label {
+                visible: page.phase == "empty" && !page.needsSetup
+                text: page.emptyText()
+                textFormat: TextFormat.Plain
+                horizontalAlignment: HorizontalAlignment.Center
+                verticalAlignment: VerticalAlignment.Center
+                textStyle.color: Color.create("#969696")
             }
         }
     }

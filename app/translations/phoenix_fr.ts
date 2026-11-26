@@ -115,77 +115,77 @@
 <context>
     <name>CommentRow</name>
     <message>
-        <location filename="../assets/CommentRow.qml" line="20"/>
+        <location filename="../assets/CommentRow.qml" line="21"/>
         <source>Reply</source>
         <translation>Répondre</translation>
     </message>
     <message>
-        <location filename="../assets/CommentRow.qml" line="28"/>
+        <location filename="../assets/CommentRow.qml" line="29"/>
         <source>Clear upvote</source>
         <translation>Annuler l&apos;upvote</translation>
     </message>
     <message>
-        <location filename="../assets/CommentRow.qml" line="28"/>
+        <location filename="../assets/CommentRow.qml" line="29"/>
         <source>Upvote</source>
         <translation>Upvoter</translation>
     </message>
     <message>
-        <location filename="../assets/CommentRow.qml" line="37"/>
+        <location filename="../assets/CommentRow.qml" line="38"/>
         <source>Clear downvote</source>
         <translation>Annuler le downvote</translation>
     </message>
     <message>
-        <location filename="../assets/CommentRow.qml" line="37"/>
+        <location filename="../assets/CommentRow.qml" line="38"/>
         <source>Downvote</source>
         <translation>Downvoter</translation>
     </message>
     <message>
-        <location filename="../assets/CommentRow.qml" line="45"/>
+        <location filename="../assets/CommentRow.qml" line="46"/>
         <source>Unsave</source>
         <translation>Retirer des enregistrés</translation>
     </message>
     <message>
-        <location filename="../assets/CommentRow.qml" line="45"/>
+        <location filename="../assets/CommentRow.qml" line="46"/>
         <source>Save</source>
         <translation>Enregistrer</translation>
     </message>
     <message>
-        <location filename="../assets/CommentRow.qml" line="53"/>
+        <location filename="../assets/CommentRow.qml" line="54"/>
         <source>Edit</source>
         <translation>Modifier</translation>
     </message>
     <message>
-        <location filename="../assets/CommentRow.qml" line="61"/>
+        <location filename="../assets/CommentRow.qml" line="62"/>
         <source>Delete</source>
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location filename="../assets/CommentRow.qml" line="69"/>
+        <location filename="../assets/CommentRow.qml" line="70"/>
         <source>Copy text</source>
         <translation>Copier le texte</translation>
     </message>
     <message>
-        <location filename="../assets/CommentRow.qml" line="76"/>
+        <location filename="../assets/CommentRow.qml" line="77"/>
         <source>Share link</source>
         <translation>Partager le lien</translation>
     </message>
     <message>
-        <location filename="../assets/CommentRow.qml" line="84"/>
+        <location filename="../assets/CommentRow.qml" line="85"/>
         <source>Reveal spoilers</source>
         <translation>Afficher les spoilers</translation>
     </message>
     <message>
-        <location filename="../assets/CommentRow.qml" line="92"/>
+        <location filename="../assets/CommentRow.qml" line="93"/>
         <source>Open author</source>
         <translation>Profil de l&apos;auteur</translation>
     </message>
     <message>
-        <location filename="../assets/CommentRow.qml" line="175"/>
+        <location filename="../assets/CommentRow.qml" line="180"/>
         <source>OP</source>
         <translation>OP</translation>
     </message>
     <message>
-        <location filename="../assets/CommentRow.qml" line="227"/>
+        <location filename="../assets/CommentRow.qml" line="232"/>
         <source>%1 · %2 replies hidden</source>
         <translation>%1 · %2 réponses masquées</translation>
     </message>
@@ -312,7 +312,7 @@
 <context>
     <name>FooterRow</name>
     <message>
-        <location filename="../assets/FooterRow.qml" line="37"/>
+        <location filename="../assets/FooterRow.qml" line="44"/>
         <source>Could not load more. Tap to try again.</source>
         <translation>Impossible de charger la suite. Touchez pour réessayer.</translation>
     </message>
@@ -433,27 +433,27 @@
         <translation>u/%1 a répondu dans r/%2 — %3</translation>
     </message>
     <message>
-        <location filename="../assets/InboxPage.qml" line="371"/>
+        <location filename="../assets/InboxPage.qml" line="380"/>
         <source>Nothing unread.</source>
         <translation>Aucun message non lu.</translation>
     </message>
     <message>
-        <location filename="../assets/InboxPage.qml" line="371"/>
+        <location filename="../assets/InboxPage.qml" line="380"/>
         <source>Nothing sent.</source>
         <translation>Aucun message envoyé.</translation>
     </message>
     <message>
-        <location filename="../assets/InboxPage.qml" line="371"/>
+        <location filename="../assets/InboxPage.qml" line="380"/>
         <source>The inbox is empty.</source>
         <translation>La boîte de réception est vide.</translation>
     </message>
     <message>
-        <location filename="../assets/InboxPage.qml" line="395"/>
+        <location filename="../assets/InboxPage.qml" line="404"/>
         <source>Mark all read</source>
         <translation>Tout marquer comme lu</translation>
     </message>
     <message>
-        <location filename="../assets/InboxPage.qml" line="404"/>
+        <location filename="../assets/InboxPage.qml" line="413"/>
         <source>Refresh</source>
         <translation>Actualiser</translation>
     </message>
@@ -461,67 +461,67 @@
 <context>
     <name>ListComment</name>
     <message>
-        <location filename="../assets/ListComment.qml" line="17"/>
+        <location filename="../assets/ListComment.qml" line="18"/>
         <source>Reply</source>
         <translation>Répondre</translation>
     </message>
     <message>
-        <location filename="../assets/ListComment.qml" line="25"/>
+        <location filename="../assets/ListComment.qml" line="26"/>
         <source>Clear upvote</source>
         <translation>Annuler l&apos;upvote</translation>
     </message>
     <message>
-        <location filename="../assets/ListComment.qml" line="25"/>
+        <location filename="../assets/ListComment.qml" line="26"/>
         <source>Upvote</source>
         <translation>Upvoter</translation>
     </message>
     <message>
-        <location filename="../assets/ListComment.qml" line="33"/>
+        <location filename="../assets/ListComment.qml" line="34"/>
         <source>Clear downvote</source>
         <translation>Annuler le downvote</translation>
     </message>
     <message>
-        <location filename="../assets/ListComment.qml" line="33"/>
+        <location filename="../assets/ListComment.qml" line="34"/>
         <source>Downvote</source>
         <translation>Downvoter</translation>
     </message>
     <message>
-        <location filename="../assets/ListComment.qml" line="41"/>
+        <location filename="../assets/ListComment.qml" line="42"/>
         <source>Unsave</source>
         <translation>Retirer des enregistrés</translation>
     </message>
     <message>
-        <location filename="../assets/ListComment.qml" line="41"/>
+        <location filename="../assets/ListComment.qml" line="42"/>
         <source>Save</source>
         <translation>Enregistrer</translation>
     </message>
     <message>
-        <location filename="../assets/ListComment.qml" line="49"/>
+        <location filename="../assets/ListComment.qml" line="50"/>
         <source>Delete</source>
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location filename="../assets/ListComment.qml" line="57"/>
+        <location filename="../assets/ListComment.qml" line="58"/>
         <source>Open subreddit</source>
         <translation>Ouvrir le subreddit</translation>
     </message>
     <message>
-        <location filename="../assets/ListComment.qml" line="64"/>
+        <location filename="../assets/ListComment.qml" line="65"/>
         <source>Open author&apos;s posts</source>
         <translation>Publications de l&apos;auteur</translation>
     </message>
     <message>
-        <location filename="../assets/ListComment.qml" line="71"/>
+        <location filename="../assets/ListComment.qml" line="72"/>
         <source>Share link</source>
         <translation>Partager le lien</translation>
     </message>
     <message>
-        <location filename="../assets/ListComment.qml" line="78"/>
+        <location filename="../assets/ListComment.qml" line="79"/>
         <source>Copy link</source>
         <translation>Copier le lien</translation>
     </message>
     <message>
-        <location filename="../assets/ListComment.qml" line="85"/>
+        <location filename="../assets/ListComment.qml" line="86"/>
         <source>Open in browser</source>
         <translation>Ouvrir dans le navigateur</translation>
     </message>
@@ -600,17 +600,17 @@
 <context>
     <name>MsgRow</name>
     <message>
-        <location filename="../assets/MsgRow.qml" line="21"/>
+        <location filename="../assets/MsgRow.qml" line="19"/>
         <source>Mark read</source>
         <translation>Marquer comme lu</translation>
     </message>
     <message>
-        <location filename="../assets/MsgRow.qml" line="21"/>
+        <location filename="../assets/MsgRow.qml" line="19"/>
         <source>Mark unread</source>
         <translation>Marquer comme non lu</translation>
     </message>
     <message>
-        <location filename="../assets/MsgRow.qml" line="29"/>
+        <location filename="../assets/MsgRow.qml" line="27"/>
         <source>Open author</source>
         <translation>Profil de l&apos;auteur</translation>
     </message>
@@ -626,37 +626,37 @@
 <context>
     <name>PostHead</name>
     <message>
-        <location filename="../assets/PostHead.qml" line="55"/>
+        <location filename="../assets/PostHead.qml" line="61"/>
         <source>NSFW</source>
         <translation>NSFW</translation>
     </message>
     <message>
-        <location filename="../assets/PostHead.qml" line="60"/>
+        <location filename="../assets/PostHead.qml" line="66"/>
         <source>SPOILER</source>
         <translation>SPOILER</translation>
     </message>
     <message>
-        <location filename="../assets/PostHead.qml" line="65"/>
+        <location filename="../assets/PostHead.qml" line="71"/>
         <source>PINNED</source>
         <translation>ÉPINGLÉ</translation>
     </message>
     <message>
-        <location filename="../assets/PostHead.qml" line="70"/>
+        <location filename="../assets/PostHead.qml" line="76"/>
         <source>LOCKED</source>
         <translation>VERROUILLÉ</translation>
     </message>
     <message>
-        <location filename="../assets/PostHead.qml" line="75"/>
+        <location filename="../assets/PostHead.qml" line="81"/>
         <source>ARCHIVED</source>
         <translation>ARCHIVÉ</translation>
     </message>
     <message>
-        <location filename="../assets/PostHead.qml" line="80"/>
+        <location filename="../assets/PostHead.qml" line="86"/>
         <source>SAVED</source>
         <translation>ENREGISTRÉ</translation>
     </message>
     <message>
-        <location filename="../assets/PostHead.qml" line="284"/>
+        <location filename="../assets/PostHead.qml" line="290"/>
         <source>Showing one comment thread. Tap to see all comments.</source>
         <translation>Un seul fil de commentaires est affiché. Touchez pour voir tous les commentaires.</translation>
     </message>
@@ -810,7 +810,7 @@
     </message>
     <message>
         <location filename="../assets/PostListPage.qml" line="1093"/>
-        <location filename="../assets/PostListPage.qml" line="1277"/>
+        <location filename="../assets/PostListPage.qml" line="1278"/>
         <source>Posts</source>
         <translation>Publications</translation>
     </message>
@@ -825,91 +825,91 @@
         <translation>Utilisateurs</translation>
     </message>
     <message>
-        <location filename="../assets/PostListPage.qml" line="1134"/>
+        <location filename="../assets/PostListPage.qml" line="1126"/>
         <source>Type what to look for, then press Enter.</source>
         <translation>Saisissez votre recherche, puis appuyez sur Entrée.</translation>
     </message>
     <message>
-        <location filename="../assets/PostListPage.qml" line="1242"/>
+        <location filename="../assets/PostListPage.qml" line="1243"/>
         <source>Sort</source>
         <translation>Trier</translation>
     </message>
     <message>
-        <location filename="../assets/PostListPage.qml" line="1258"/>
+        <location filename="../assets/PostListPage.qml" line="1259"/>
         <source>Unsubscribe</source>
         <translation>Se désabonner</translation>
     </message>
     <message>
-        <location filename="../assets/PostListPage.qml" line="1258"/>
+        <location filename="../assets/PostListPage.qml" line="1259"/>
         <source>Subscribe</source>
         <translation>S&apos;abonner</translation>
     </message>
     <message>
-        <location filename="../assets/PostListPage.qml" line="1267"/>
+        <location filename="../assets/PostListPage.qml" line="1268"/>
         <source>New post</source>
         <translation>Nouvelle publication</translation>
     </message>
     <message>
-        <location filename="../assets/PostListPage.qml" line="1286"/>
+        <location filename="../assets/PostListPage.qml" line="1287"/>
         <source>Comments</source>
         <translation>Commentaires</translation>
     </message>
     <message>
-        <location filename="../assets/PostListPage.qml" line="1295"/>
-        <location filename="../assets/PostListPage.qml" line="1329"/>
+        <location filename="../assets/PostListPage.qml" line="1296"/>
+        <location filename="../assets/PostListPage.qml" line="1330"/>
         <source>About</source>
         <translation>À propos</translation>
     </message>
     <message>
-        <location filename="../assets/PostListPage.qml" line="1305"/>
+        <location filename="../assets/PostListPage.qml" line="1306"/>
         <source>Send message</source>
         <translation>Envoyer un message</translation>
     </message>
     <message>
-        <location filename="../assets/PostListPage.qml" line="1315"/>
+        <location filename="../assets/PostListPage.qml" line="1316"/>
         <source>Delete this comment?</source>
         <translation>Supprimer ce commentaire ?</translation>
     </message>
     <message>
-        <location filename="../assets/PostListPage.qml" line="1316"/>
+        <location filename="../assets/PostListPage.qml" line="1317"/>
         <source>It cannot be brought back.</source>
         <translation>Cette action est irréversible.</translation>
     </message>
     <message>
-        <location filename="../assets/PostListPage.qml" line="1317"/>
+        <location filename="../assets/PostListPage.qml" line="1318"/>
         <source>Delete</source>
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location filename="../assets/PostListPage.qml" line="1318"/>
-        <location filename="../assets/PostListPage.qml" line="1358"/>
-        <location filename="../assets/PostListPage.qml" line="1370"/>
+        <location filename="../assets/PostListPage.qml" line="1319"/>
+        <location filename="../assets/PostListPage.qml" line="1359"/>
+        <location filename="../assets/PostListPage.qml" line="1371"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../assets/PostListPage.qml" line="1339"/>
+        <location filename="../assets/PostListPage.qml" line="1340"/>
         <source>Search in r/%1</source>
         <translation>Rechercher dans r/%1</translation>
     </message>
     <message>
-        <location filename="../assets/PostListPage.qml" line="1348"/>
+        <location filename="../assets/PostListPage.qml" line="1349"/>
         <source>Search r/%1</source>
         <translation>Rechercher r/%1</translation>
     </message>
     <message>
-        <location filename="../assets/PostListPage.qml" line="1355"/>
+        <location filename="../assets/PostListPage.qml" line="1356"/>
         <source>Sort by</source>
         <translation>Trier par</translation>
     </message>
     <message>
-        <location filename="../assets/PostListPage.qml" line="1357"/>
-        <location filename="../assets/PostListPage.qml" line="1369"/>
+        <location filename="../assets/PostListPage.qml" line="1358"/>
+        <location filename="../assets/PostListPage.qml" line="1370"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../assets/PostListPage.qml" line="1367"/>
+        <location filename="../assets/PostListPage.qml" line="1368"/>
         <source>From</source>
         <translation>Depuis</translation>
     </message>
@@ -1041,7 +1041,7 @@
     </message>
     <message>
         <location filename="../assets/PostPage.qml" line="912"/>
-        <location filename="../assets/PostPage.qml" line="1256"/>
+        <location filename="../assets/PostPage.qml" line="1261"/>
         <source>Delete this comment?</source>
         <translation>Supprimer ce commentaire ?</translation>
     </message>
@@ -1081,84 +1081,84 @@
         <translation>Profil de l&apos;auteur</translation>
     </message>
     <message>
-        <location filename="../assets/PostPage.qml" line="1165"/>
+        <location filename="../assets/PostPage.qml" line="1170"/>
         <source>Clear upvote</source>
         <translation>Annuler l&apos;upvote</translation>
     </message>
     <message>
-        <location filename="../assets/PostPage.qml" line="1165"/>
+        <location filename="../assets/PostPage.qml" line="1170"/>
         <source>Upvote</source>
         <translation>Upvoter</translation>
     </message>
     <message>
-        <location filename="../assets/PostPage.qml" line="1182"/>
+        <location filename="../assets/PostPage.qml" line="1187"/>
         <source>Clear downvote</source>
         <translation>Annuler le downvote</translation>
     </message>
     <message>
-        <location filename="../assets/PostPage.qml" line="1182"/>
+        <location filename="../assets/PostPage.qml" line="1187"/>
         <source>Downvote</source>
         <translation>Downvoter</translation>
     </message>
     <message>
-        <location filename="../assets/PostPage.qml" line="1198"/>
+        <location filename="../assets/PostPage.qml" line="1203"/>
         <source>Comment</source>
         <translation>Commenter</translation>
     </message>
     <message>
-        <location filename="../assets/PostPage.qml" line="1220"/>
+        <location filename="../assets/PostPage.qml" line="1225"/>
         <source>Unsave</source>
         <translation>Retirer des enregistrés</translation>
     </message>
     <message>
-        <location filename="../assets/PostPage.qml" line="1220"/>
+        <location filename="../assets/PostPage.qml" line="1225"/>
         <source>Save</source>
         <translation>Enregistrer</translation>
     </message>
     <message>
-        <location filename="../assets/PostPage.qml" line="1232"/>
+        <location filename="../assets/PostPage.qml" line="1237"/>
         <source>Unhide</source>
         <translation>Afficher</translation>
     </message>
     <message>
-        <location filename="../assets/PostPage.qml" line="1232"/>
+        <location filename="../assets/PostPage.qml" line="1237"/>
         <source>Hide</source>
         <translation>Masquer</translation>
     </message>
     <message>
-        <location filename="../assets/PostPage.qml" line="1240"/>
+        <location filename="../assets/PostPage.qml" line="1245"/>
         <source>Edit</source>
         <translation>Modifier</translation>
     </message>
     <message>
-        <location filename="../assets/PostPage.qml" line="1248"/>
-        <location filename="../assets/PostPage.qml" line="1258"/>
+        <location filename="../assets/PostPage.qml" line="1253"/>
+        <location filename="../assets/PostPage.qml" line="1263"/>
         <source>Delete</source>
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location filename="../assets/PostPage.qml" line="1257"/>
+        <location filename="../assets/PostPage.qml" line="1262"/>
         <source>It cannot be brought back.</source>
         <translation>Cette action est irréversible.</translation>
     </message>
     <message>
-        <location filename="../assets/PostPage.qml" line="1259"/>
-        <location filename="../assets/PostPage.qml" line="1281"/>
+        <location filename="../assets/PostPage.qml" line="1264"/>
+        <location filename="../assets/PostPage.qml" line="1286"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../assets/PostPage.qml" line="1270"/>
+        <location filename="../assets/PostPage.qml" line="1275"/>
         <source>Reveal spoilers</source>
         <translation>Afficher les spoilers</translation>
     </message>
     <message>
-        <location filename="../assets/PostPage.qml" line="1278"/>
+        <location filename="../assets/PostPage.qml" line="1283"/>
         <source>Sort comments by</source>
         <translation>Trier les commentaires par</translation>
     </message>
     <message>
-        <location filename="../assets/PostPage.qml" line="1280"/>
+        <location filename="../assets/PostPage.qml" line="1285"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -1166,94 +1166,94 @@
 <context>
     <name>PostRow</name>
     <message>
-        <location filename="../assets/PostRow.qml" line="18"/>
+        <location filename="../assets/PostRow.qml" line="19"/>
         <source>Clear upvote</source>
         <translation>Annuler l&apos;upvote</translation>
     </message>
     <message>
-        <location filename="../assets/PostRow.qml" line="18"/>
+        <location filename="../assets/PostRow.qml" line="19"/>
         <source>Upvote</source>
         <translation>Upvoter</translation>
     </message>
     <message>
-        <location filename="../assets/PostRow.qml" line="26"/>
+        <location filename="../assets/PostRow.qml" line="27"/>
         <source>Clear downvote</source>
         <translation>Annuler le downvote</translation>
     </message>
     <message>
-        <location filename="../assets/PostRow.qml" line="26"/>
+        <location filename="../assets/PostRow.qml" line="27"/>
         <source>Downvote</source>
         <translation>Downvoter</translation>
     </message>
     <message>
-        <location filename="../assets/PostRow.qml" line="34"/>
+        <location filename="../assets/PostRow.qml" line="35"/>
         <source>Unsave</source>
         <translation>Retirer des enregistrés</translation>
     </message>
     <message>
-        <location filename="../assets/PostRow.qml" line="34"/>
+        <location filename="../assets/PostRow.qml" line="35"/>
         <source>Save</source>
         <translation>Enregistrer</translation>
     </message>
     <message>
-        <location filename="../assets/PostRow.qml" line="42"/>
+        <location filename="../assets/PostRow.qml" line="43"/>
         <source>Unhide</source>
         <translation>Afficher</translation>
     </message>
     <message>
-        <location filename="../assets/PostRow.qml" line="42"/>
+        <location filename="../assets/PostRow.qml" line="43"/>
         <source>Hide</source>
         <translation>Masquer</translation>
     </message>
     <message>
-        <location filename="../assets/PostRow.qml" line="50"/>
+        <location filename="../assets/PostRow.qml" line="51"/>
         <source>Open subreddit</source>
         <translation>Ouvrir le subreddit</translation>
     </message>
     <message>
-        <location filename="../assets/PostRow.qml" line="57"/>
+        <location filename="../assets/PostRow.qml" line="58"/>
         <source>Open author&apos;s posts</source>
         <translation>Publications de l&apos;auteur</translation>
     </message>
     <message>
-        <location filename="../assets/PostRow.qml" line="64"/>
+        <location filename="../assets/PostRow.qml" line="65"/>
         <source>Share link</source>
         <translation>Partager le lien</translation>
     </message>
     <message>
-        <location filename="../assets/PostRow.qml" line="71"/>
+        <location filename="../assets/PostRow.qml" line="72"/>
         <source>Copy link</source>
         <translation>Copier le lien</translation>
     </message>
     <message>
-        <location filename="../assets/PostRow.qml" line="78"/>
+        <location filename="../assets/PostRow.qml" line="79"/>
         <source>Open in browser</source>
         <translation>Ouvrir dans le navigateur</translation>
     </message>
     <message>
-        <location filename="../assets/PostRow.qml" line="207"/>
-        <location filename="../assets/PostRow.qml" line="268"/>
+        <location filename="../assets/PostRow.qml" line="212"/>
+        <location filename="../assets/PostRow.qml" line="273"/>
         <source>NSFW</source>
         <translation>NSFW</translation>
     </message>
     <message>
-        <location filename="../assets/PostRow.qml" line="212"/>
-        <location filename="../assets/PostRow.qml" line="268"/>
+        <location filename="../assets/PostRow.qml" line="217"/>
+        <location filename="../assets/PostRow.qml" line="273"/>
         <source>SPOILER</source>
         <translation>SPOILER</translation>
     </message>
     <message>
-        <location filename="../assets/PostRow.qml" line="217"/>
+        <location filename="../assets/PostRow.qml" line="222"/>
         <source>PINNED</source>
         <translation>ÉPINGLÉ</translation>
     </message>
     <message>
-        <location filename="../assets/PostRow.qml" line="222"/>
+        <location filename="../assets/PostRow.qml" line="227"/>
         <source>LOCKED</source>
         <translation>VERROUILLÉ</translation>
     </message>
     <message>
-        <location filename="../assets/PostRow.qml" line="227"/>
+        <location filename="../assets/PostRow.qml" line="232"/>
         <source>SAVED</source>
         <translation>ENREGISTRÉ</translation>
     </message>
@@ -1305,195 +1305,240 @@
     </message>
     <message>
         <location filename="../assets/SettingsSheet.qml" line="126"/>
-        <location filename="../assets/SettingsSheet.qml" line="249"/>
+        <location filename="../assets/SettingsSheet.qml" line="265"/>
         <source>Signed in as u/%1</source>
         <translation>Connecté en tant que u/%1</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="166"/>
+        <location filename="../assets/SettingsSheet.qml" line="134"/>
+        <source>Could not set the check</source>
+        <translation>Impossible de programmer la vérification</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="182"/>
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="168"/>
+        <location filename="../assets/SettingsSheet.qml" line="184"/>
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="178"/>
+        <location filename="../assets/SettingsSheet.qml" line="194"/>
         <source>Reddit API key</source>
         <translation>Clé API Reddit</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="187"/>
+        <location filename="../assets/SettingsSheet.qml" line="203"/>
         <source>Reddit requires each user to bring their own key. At reddit.com/prefs/apps make an app of the type &quot;installed app&quot; with the redirect URI http://127.0.0.1:8970/cb, and paste its client ID here (the short text under the app&apos;s name).</source>
         <translation>Reddit exige que chaque utilisateur utilise sa propre clé. Sur reddit.com/prefs/apps, créez une app de type &quot;installed app&quot; (application installée) avec l&apos;URI de redirection http://127.0.0.1:8970/cb, puis collez ici son client ID (le court texte sous le nom de l&apos;app).</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="196"/>
+        <location filename="../assets/SettingsSheet.qml" line="212"/>
         <source>Key: %1</source>
         <translation>Clé : %1</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="202"/>
+        <location filename="../assets/SettingsSheet.qml" line="218"/>
         <source>Change key</source>
         <translation>Changer la clé</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="214"/>
+        <location filename="../assets/SettingsSheet.qml" line="230"/>
         <source>Client ID</source>
         <translation>Client ID</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="222"/>
+        <location filename="../assets/SettingsSheet.qml" line="238"/>
         <source>Save</source>
         <translation>Enregistrer</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="240"/>
+        <location filename="../assets/SettingsSheet.qml" line="256"/>
         <source>Account</source>
         <translation>Compte</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="249"/>
+        <location filename="../assets/SettingsSheet.qml" line="265"/>
         <source>Not signed in: Reddit is read as a guest.</source>
         <translation>Non connecté : Reddit est lu en tant qu&apos;invité.</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="249"/>
+        <location filename="../assets/SettingsSheet.qml" line="265"/>
         <source>Set the API key first.</source>
         <translation>Configurez d&apos;abord la clé API.</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="269"/>
+        <location filename="../assets/SettingsSheet.qml" line="285"/>
         <source>Sign in</source>
         <translation>Se connecter</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="283"/>
+        <location filename="../assets/SettingsSheet.qml" line="299"/>
         <source>Open this address in a browser on a computer or phone on the same Wi-Fi, and follow the page:</source>
         <translation>Ouvrez cette adresse dans un navigateur, sur un ordinateur ou un téléphone connecté au même Wi-Fi, puis suivez la page :</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="297"/>
+        <location filename="../assets/SettingsSheet.qml" line="313"/>
         <source>This phone has no Wi-Fi address, so another device cannot reach it. Join a Wi-Fi network to sign in from another device, or use the button below.</source>
         <translation>Ce téléphone n&apos;a pas d&apos;adresse Wi-Fi, un autre appareil ne peut donc pas l&apos;atteindre. Rejoignez un réseau Wi-Fi pour vous identifier depuis un autre appareil, ou utilisez le bouton ci-dessous.</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="302"/>
+        <location filename="../assets/SettingsSheet.qml" line="318"/>
         <source>Open on this phone</source>
         <translation>Ouvrir sur ce téléphone</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="310"/>
+        <location filename="../assets/SettingsSheet.qml" line="326"/>
         <source>This page waits here until you are signed in.</source>
         <translation>Cette page attend ici que vous soyez connecté.</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="318"/>
+        <location filename="../assets/SettingsSheet.qml" line="334"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="328"/>
+        <location filename="../assets/SettingsSheet.qml" line="344"/>
         <source>Sign out</source>
         <translation>Se déconnecter</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="340"/>
+        <location filename="../assets/SettingsSheet.qml" line="356"/>
         <source>Display</source>
         <translation>Affichage</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="353"/>
+        <location filename="../assets/SettingsSheet.qml" line="369"/>
         <source>Blur NSFW and spoiler thumbnails</source>
         <translation>Flouter les miniatures NSFW et spoiler</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="374"/>
+        <location filename="../assets/SettingsSheet.qml" line="390"/>
         <source>Text size</source>
         <translation>Taille du texte</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="377"/>
+        <location filename="../assets/SettingsSheet.qml" line="393"/>
         <source>Small</source>
         <translation>Petite</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="381"/>
+        <location filename="../assets/SettingsSheet.qml" line="397"/>
         <source>Normal</source>
         <translation>Normale</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="385"/>
+        <location filename="../assets/SettingsSheet.qml" line="401"/>
         <source>Big</source>
         <translation>Grande</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="396"/>
+        <location filename="../assets/SettingsSheet.qml" line="412"/>
         <source>Video quality</source>
         <translation>Qualité vidéo</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="399"/>
+        <location filename="../assets/SettingsSheet.qml" line="415"/>
         <source>360p</source>
         <translation>360p</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="403"/>
+        <location filename="../assets/SettingsSheet.qml" line="419"/>
         <source>480p</source>
         <translation>480p</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="407"/>
+        <location filename="../assets/SettingsSheet.qml" line="423"/>
         <source>720p</source>
         <translation>720p</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="418"/>
+        <location filename="../assets/SettingsSheet.qml" line="434"/>
+        <source>Notifications</source>
+        <translation>Notifications</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="444"/>
+        <source>Check for new messages</source>
+        <translation>Vérifier les nouveaux messages</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="446"/>
+        <source>No</source>
+        <translation>Non</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="450"/>
+        <source>Every 30 minutes</source>
+        <translation>Toutes les 30 minutes</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="454"/>
+        <source>Every hour</source>
+        <translation>Toutes les heures</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="458"/>
+        <source>Every 2 hours</source>
+        <translation>Toutes les 2 heures</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="462"/>
+        <source>Every 4 hours</source>
+        <translation>Toutes les 4 heures</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="473"/>
+        <source>Replies, mentions and private messages. Reddit Chat is not included.</source>
+        <translation>Réponses, mentions et messages privés. Reddit Chat n&apos;est pas inclus.</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="482"/>
         <source>Storage</source>
         <translation>Stockage</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="427"/>
+        <location filename="../assets/SettingsSheet.qml" line="491"/>
         <source>Pictures and videos are kept on the phone so they show again without the network. The least recently used go first when the space is full.</source>
         <translation>Les images et vidéos sont conservées sur le téléphone pour s&apos;afficher de nouveau sans réseau. Les moins récemment utilisées sont supprimées en premier quand l&apos;espace est plein.</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="441"/>
+        <location filename="../assets/SettingsSheet.qml" line="505"/>
         <source>Space</source>
         <translation>Espace</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="444"/>
-        <location filename="../assets/SettingsSheet.qml" line="448"/>
-        <location filename="../assets/SettingsSheet.qml" line="452"/>
-        <location filename="../assets/SettingsSheet.qml" line="456"/>
+        <location filename="../assets/SettingsSheet.qml" line="508"/>
+        <location filename="../assets/SettingsSheet.qml" line="512"/>
+        <location filename="../assets/SettingsSheet.qml" line="516"/>
+        <location filename="../assets/SettingsSheet.qml" line="520"/>
         <source>%1 MB</source>
         <translation>%1 MB</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="469"/>
+        <location filename="../assets/SettingsSheet.qml" line="533"/>
         <source>Clear cache</source>
         <translation>Vider le cache</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="486"/>
+        <location filename="../assets/SettingsSheet.qml" line="550"/>
         <source>You are set up</source>
         <translation>Tout est prêt</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="487"/>
+        <location filename="../assets/SettingsSheet.qml" line="551"/>
         <source>Phoenix can read Reddit now. To vote, comment and see your own front page, sign in from Settings.</source>
         <translation>Phoenix peut maintenant lire Reddit. Pour voter, commenter et voir votre propre fil d&apos;accueil, connectez-vous depuis les Paramètres.</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="488"/>
+        <location filename="../assets/SettingsSheet.qml" line="552"/>
         <source>Go to Home</source>
         <translation>Aller à l&apos;accueil</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="489"/>
+        <location filename="../assets/SettingsSheet.qml" line="553"/>
         <source>Stay in Settings</source>
         <translation>Rester dans les Paramètres</translation>
     </message>
@@ -1681,113 +1726,113 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../assets/main.qml" line="41"/>
+        <location filename="../assets/main.qml" line="43"/>
         <source>Reddit refused this.</source>
         <translation>Reddit a refusé.</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="44"/>
+        <location filename="../assets/main.qml" line="46"/>
         <source>Reddit asks for a pause. Try again in a minute.</source>
         <translation>Reddit demande une pause. Réessayez dans une minute.</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="47"/>
+        <location filename="../assets/main.qml" line="49"/>
         <source>You are not allowed to do this here.</source>
         <translation>Vous n&apos;avez pas le droit de faire cela ici.</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="50"/>
+        <location filename="../assets/main.qml" line="52"/>
         <source>Reddit could not be reached.</source>
         <translation>Reddit est injoignable.</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="53"/>
-        <location filename="../assets/main.qml" line="182"/>
+        <location filename="../assets/main.qml" line="55"/>
+        <location filename="../assets/main.qml" line="203"/>
         <source>The engine is not connected.</source>
         <translation>Le moteur n&apos;est pas connecté.</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="56"/>
+        <location filename="../assets/main.qml" line="58"/>
         <source>This does not exist (any more).</source>
         <translation>Cet élément n&apos;existe pas (ou plus).</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="59"/>
+        <location filename="../assets/main.qml" line="61"/>
         <source>Check the API key and the sign-in in Settings.</source>
         <translation>Vérifiez la clé API et la connexion dans les Paramètres.</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="61"/>
+        <location filename="../assets/main.qml" line="63"/>
         <source>Something went wrong (%1).</source>
         <translation>Une erreur est survenue (%1).</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="146"/>
+        <location filename="../assets/main.qml" line="167"/>
         <source>This page could not be opened.</source>
         <translation>Impossible d&apos;ouvrir cette page.</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="249"/>
+        <location filename="../assets/main.qml" line="270"/>
         <source>About</source>
         <translation>À propos</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="265"/>
+        <location filename="../assets/main.qml" line="286"/>
         <source>Home</source>
         <translation>Accueil</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="278"/>
+        <location filename="../assets/main.qml" line="299"/>
         <source>Subreddits</source>
         <translation>Subreddits</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="290"/>
+        <location filename="../assets/main.qml" line="311"/>
         <source>Search</source>
         <translation>Recherche</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="304"/>
+        <location filename="../assets/main.qml" line="325"/>
         <source>Inbox</source>
         <translation>Réception</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="319"/>
+        <location filename="../assets/main.qml" line="340"/>
         <source>Profile</source>
         <translation>Profil</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="399"/>
+        <location filename="../assets/main.qml" line="422"/>
         <source>Sign in to Reddit</source>
         <translation>Connexion à Reddit</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="400"/>
+        <location filename="../assets/main.qml" line="423"/>
         <source>Voting, saving, commenting and the inbox need a Reddit account. Sign in now?</source>
         <translation>Voter, enregistrer, commenter et la boîte de réception nécessitent un compte Reddit. Se connecter maintenant ?</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="401"/>
+        <location filename="../assets/main.qml" line="424"/>
         <source>Sign in</source>
         <translation>Se connecter</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="402"/>
+        <location filename="../assets/main.qml" line="425"/>
         <source>Not now</source>
         <translation>Pas maintenant</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="411"/>
+        <location filename="../assets/main.qml" line="434"/>
         <source>Reddit says</source>
         <translation>Message de Reddit</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="412"/>
+        <location filename="../assets/main.qml" line="435"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="413"/>
+        <location filename="../assets/main.qml" line="436"/>
         <source>Close</source>
         <translation>Fermer</translation>
     </message>

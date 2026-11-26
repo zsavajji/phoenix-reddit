@@ -2,7 +2,7 @@
 <qnx xmlns="http://www.qnx.com/schemas/application/1.0">
     <id>com.zsavajji.phoenix</id>
     <name>Phoenix for Reddit</name>
-    <versionNumber>1.0.0</versionNumber>
+    <versionNumber>1.1.0</versionNumber>
     <!-- Overwritten at packaging by -buildIdFile (scripts/build-app.sh). -->
     <buildId>1</buildId>
     <description>An unofficial Reddit client.</description>
@@ -33,14 +33,50 @@
 
     <configuration name="Device-Release">
         <platformArchitecture>armle-v7</platformArchitecture>
-        <asset entryPointId="Phoenix" path="../build/app-ui/app/phoenix" entry="true" type="Qnx/Elf">phoenix</asset>
-        <!-- The engine: not an entry point, a plain child of the UI (app/native/phoenixd). -->
-        <asset path="../build/engine-bb10/phoenixd" type="Qnx/Elf">phoenixd</asset>
+        <asset entryPointId="Phoenix" path="../build/app-ui/app/libphoenix.so" entry="true" type="Qnx/Elf">libphoenix.so</asset>
+        <!-- The engine: a plain child of the UI (app/native/phoenixd), and the headless entry point
+             of the check for new messages. -->
+        <asset entryPointId="PhoenixCheck" path="../build/engine-bb10/phoenixd" type="Qnx/Elf">phoenixd</asset>
     </configuration>
 
     <entryPoint id="Phoenix">
         <name>Phoenix for Reddit</name>
+        <!-- The launcher's /bin/cascades (Cascades and Qt already loaded) loads libphoenix.so
+             and calls its main(). -->
+        <entryPointType>Qnx/Cascades</entryPointType>
     </entryPoint>
+
+    <!-- The check: headless, one request and gone. Without a memory class the launcher caps a
+         headless heap at 3 MB. -->
+    <entryPoint id="PhoenixCheck">
+        <name>Phoenix notification service</name>
+        <entryPointType>Qnx/Elf</entryPointType>
+        <permission system="true">_sys_run_headless</permission>
+        <permission system="true">_sys_headless_xlarge</permission>
+    </entryPoint>
+
+    <!-- Started by the recurrence timer the UI registers (src/Checker.cpp). -->
+    <invoke-target id="com.zsavajji.phoenix.check">
+        <invoke-target-type>application.headless</invoke-target-type>
+        <entry-point-id>PhoenixCheck</entry-point-id>
+        <filter>
+            <action>bb.action.system.TIMER_FIRED</action>
+            <!-- The UI's own start, once when the check is turned on: the system's permission
+                 prompt for this entry point comes then, not hours later at the first fire. -->
+            <action>com.zsavajji.phoenix.CHECK</action>
+            <mime-type>*</mime-type>
+            <property var="uris" value="data://local"/>
+        </filter>
+    </invoke-target>
+    <!-- The UI, opened on the inbox by a tap on the check's notification. -->
+    <invoke-target id="com.zsavajji.phoenix">
+        <invoke-target-type>application</invoke-target-type>
+        <entry-point-id>Phoenix</entry-point-id>
+        <filter>
+            <action>bb.action.OPEN</action>
+            <mime-type>application/vnd.zsavajji.phoenix.inbox</mime-type>
+        </filter>
+    </invoke-target>
 
     <!-- The QML and cacert.pem: app/native/assets. -->
     <asset path="assets">assets</asset>
@@ -50,7 +86,10 @@
     <permission system="true">run_native</permission>
     <permission>access_internet</permission>
     <permission>access_shared</permission>
+    <!-- The check's notification. -->
+    <permission>post_notification</permission>
     <env var="LD_LIBRARY_PATH" value="app/native/lib:/usr/lib/qt4/lib"/>
-    <!-- Dark for the Q10's OLED; orange as the primary colour. -->
-    <env var="CASCADES_THEME" value="dark?primaryColor=0xFF6A1A&amp;primaryBase=0xD9480F"/>
+    <!-- Dark for the Q10's OLED; a muted orange as the primary colour (the user, 2026-11-26: the
+         first, 0xFF6A1A on 0xD9480F, was too loud on the tabs). -->
+    <env var="CASCADES_THEME" value="dark?primaryColor=0xE8763F&amp;primaryBase=0xA9471C"/>
 </qnx>

@@ -1130,8 +1130,13 @@ Page {
                     // The bar's height (12 du on the Q10), empty.
                     ListItemComponent {
                         type: "pad"
-                        Container {
-                            preferredHeight: ui.du(12)
+                        CustomListItem {
+                            highlightAppearance: HighlightAppearance.None
+                            navigation.focusPolicy: NavigationFocusPolicy.NotFocusable
+                            dividerVisible: false
+                            Container {
+                                preferredHeight: ui.du(12)
+                            }
                         }
                     }
                 ]

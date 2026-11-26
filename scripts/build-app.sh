@@ -53,7 +53,7 @@ docker run --rm -v "$ROOT:/src" -w /src "$IMAGE" bash -c '
 	done
 	(cd build/app-ui && qmake -spec blackberry-armv7le-qcc CONFIG+=device ../../app/phoenix.pro >/dev/null &&
 		make -j"$(nproc)" >/dev/null)
-	ls -l build/app-ui/app/phoenix
+	ls -l build/app-ui/app/libphoenix.so
 	cd app && blackberry-nativepackager -package ../build/phoenix.bar \
 		-buildIdFile ../build/app-buildid.txt bar-descriptor.xml -configuration Device-Release
 	rm -f assets/.assets.index'

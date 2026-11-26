@@ -3,7 +3,7 @@
 What `phoenix` (the Cascades UI) and `phoenixd` (the engine) say to each other. The UI starts the
 engine as a child process (`app/native/phoenixd --data <data dir>`) and they talk over the child's
 stdin and stdout. The engine exits when its stdin closes. When the code changes, this file changes
-with it.
+with it. The same binary also runs alone, for [the check for new messages](#the-check-for-new-messages).
 
 ## Framing
 
@@ -193,3 +193,39 @@ While `signin_start` is in force the engine serves a small page on port 8970, on
 
 `state` is random per `signin_start` and checked. The page says what happened; the UI hears it as
 an `account` event.
+
+## The check for new messages
+
+With "Check for new messages" on in Settings (30 min to 4 h), the engine looks for unread messages
+while the app is closed. It speaks no protocol then.
+
+- **Launch.** The UI registers a recurrence timer (id `com.zsavajji.phoenix.check`) on the headless
+  invoke target of the same name; each fire starts `phoenixd` as the entry point `PhoenixCheck`,
+  which exits when it is done. A change of the setting removes the timer and registers it again; each
+  start of the UI registers it again too, and a refusal then (it stands already) is only logged.
+  When the user turns the check on, the UI also invokes the target once at once (action
+  `com.zsavajji.phoenix.CHECK`): the system asks for the entry point's permissions on its first
+  launch, and that should be with the UI on screen, not at the first fire hours later.
+- **Check mode** is entered with `--check`, with an argument beginning `invoke://`, and on the phone
+  with no `--data` (the UI always passes it). The data folder is `--data`, else `$HOME`. No
+  dispatcher, setup page or media. On the phone the process connects to the navigator before
+  anything else.
+- **`check-since`** (in the data folder): the unix seconds up to which nothing needs telling. Only
+  the UI creates it: "now" when the setting is turned on, and at its start when the setting is on and
+  the file is missing; it removes it when the setting is turned off. When it is missing or unreadable
+  the engine asks Reddit nothing and writes nothing, so a timer that outlives "No" stays silent.
+  When the first page of the Inbox (All or Unread) arrives, the UI moves it forward to the newest
+  `created` there (never back, never creating it), so what was seen there does not notify later.
+- **The request**: without an API key or an account, none. Else one `GET /message/unread` with
+  `limit=25` and `mark=false` (nothing is marked read). New is `created_utc` after `check-since`.
+- **The notification** (none when nothing is new): title `Phoenix`, one item (`phoenix_unread`) that
+  replaces the one before. Its text has no words to translate: one new message is
+  `u/author: first line of the body` (markdown source, at most 100 bytes), several are
+  `3 · u/a, u/b, u/c` (at most three distinct senders). A message with no author is from
+  `r/subreddit`, else its subject. Only when it was posted does `check-since` move to the newest
+  message. A tap invokes the UI (`com.zsavajji.phoenix`, `bb.action.OPEN`, type
+  `application/vnd.zsavajji.phoenix.inbox`), which shows the Inbox; the Inbox, when loaded, deletes
+  the app's notifications.
+- Reddit Chat is not covered.
+- **Log**: `check.log` in the data folder, started over once past 256 KB. On the phone it holds no
+  message text; a host build, which posts nothing, logs the notification's line instead.

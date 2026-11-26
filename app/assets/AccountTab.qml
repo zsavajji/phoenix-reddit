@@ -200,42 +200,48 @@ NavigationPane {
                     ListItemComponent {
                         type: "entry"
                         // Not a StandardListItem: it draws the 81 px icons at full size.
-                        Container {
+                        CustomListItem {
                             id: entryRow
-                            horizontalAlignment: HorizontalAlignment.Fill
-                            background: entryRow.ListItem.active ? Color.create("#33FFFFFF") : Color.Transparent
+                            highlightAppearance: HighlightAppearance.Frame
+                            navigation.defaultHighlightEnabled: false
+                            dividerVisible: false
                             Container {
+                                // The trackpad's focus (Q20): a dark tint of the accent, not Cascades' full-colour fill.
+                                background: entryRow.navigation.wantsHighlight ? Color.create("#3A2014") : Color.Transparent
                                 horizontalAlignment: HorizontalAlignment.Fill
-                                leftPadding: ui.du(2)
-                                rightPadding: ui.du(2)
-                                topPadding: ui.du(2)
-                                bottomPadding: ui.du(2)
-                                layout: StackLayout {
-                                    orientation: LayoutOrientation.LeftToRight
-                                }
-                                ImageView {
-                                    verticalAlignment: VerticalAlignment.Center
-                                    preferredWidth: ui.du(6)
-                                    preferredHeight: ui.du(6)
-                                    imageSource: ListItemData.image
-                                    loadEffect: ImageViewLoadEffect.None
-                                }
-                                Label {
-                                    verticalAlignment: VerticalAlignment.Center
-                                    leftMargin: ui.du(2)
-                                    // The whole width (a list row is only as wide as what is in
-                                    // it), so the divider under it is too.
-                                    layoutProperties: StackLayoutProperties {
-                                        spaceQuota: 1
+                                Container {
+                                    horizontalAlignment: HorizontalAlignment.Fill
+                                    leftPadding: ui.du(2)
+                                    rightPadding: ui.du(2)
+                                    topPadding: ui.du(2)
+                                    bottomPadding: ui.du(2)
+                                    layout: StackLayout {
+                                        orientation: LayoutOrientation.LeftToRight
                                     }
-                                    text: ListItemData.title
-                                    textFormat: TextFormat.Plain
-                                    textStyle.base: SystemDefaults.TextStyles.TitleText
+                                    ImageView {
+                                        verticalAlignment: VerticalAlignment.Center
+                                        preferredWidth: ui.du(6)
+                                        preferredHeight: ui.du(6)
+                                        imageSource: ListItemData.image
+                                        loadEffect: ImageViewLoadEffect.None
+                                    }
+                                    Label {
+                                        verticalAlignment: VerticalAlignment.Center
+                                        leftMargin: ui.du(2)
+                                        // The whole width (a list row is only as wide as what is in
+                                        // it), so the divider under it is too.
+                                        layoutProperties: StackLayoutProperties {
+                                            spaceQuota: 1
+                                        }
+                                        text: ListItemData.title
+                                        textFormat: TextFormat.Plain
+                                        textStyle.base: SystemDefaults.TextStyles.TitleText
+                                    }
                                 }
-                            }
-                            Divider {
-                                topMargin: 0
-                                bottomMargin: 0
+                                Divider {
+                                    topMargin: 0
+                                    bottomMargin: 0
+                                }
                             }
                         }
                     }

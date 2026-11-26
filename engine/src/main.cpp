@@ -1,5 +1,6 @@
-// phoenixd, the engine: phoenixd [--data DIR] | --version
+// phoenixd, the engine: phoenixd [--data DIR] [--check] | --version
 // NDJSON on stdin/stdout (core/dispatcher.h). stdout is the protocol: logs go to the log file.
+// --check, and the system's own headless launch: one look for new messages (core/check.h), then exit.
 #include <pthread.h>
 #include <signal.h>
 #include <sys/stat.h>
@@ -12,6 +13,7 @@
 #include <string>
 #include <thread>
 
+#include "core/check.h"
 #include "core/commands.h"
 #include "core/dispatcher.h"
 #include "core/media_commands.h"
@@ -34,6 +36,7 @@ bool make_dirs(const std::string &path) {
 
 int main(int argc, char **argv) {
     std::string data;
+    bool check = false;
     for (int i = 1; i < argc; i++) {
         const std::string a = argv[i];
         if (a == "--version") {
@@ -41,20 +44,19 @@ int main(int argc, char **argv) {
             return 0;
         }
         if (a == "--data" && i + 1 < argc) data = argv[++i];
+        else if (a == "--check" || a.rfind("invoke://", 0) == 0) check = true;
         else if (a.rfind("--", 0) == 0) {
-            std::fprintf(stderr, "usage: phoenixd [--data DIR] | --version\n");
+            std::fprintf(stderr, "usage: phoenixd [--data DIR] [--check] | --version\n");
             return 2;
         }
         // other arguments (the launcher's own) are ignored
     }
 
+#ifdef __QNX__
+    if (data.empty()) check = true;  // the UI always passes --data: this is the system's launch
+#endif
+
     ::signal(SIGPIPE, SIG_IGN);
-    // SIGINT/SIGTERM go to one thread that stops the dispatcher; blocked before any other thread.
-    sigset_t sigs;
-    sigemptyset(&sigs);
-    sigaddset(&sigs, SIGINT);
-    sigaddset(&sigs, SIGTERM);
-    pthread_sigmask(SIG_BLOCK, &sigs, nullptr);
 
     if (data.empty()) {
         const char *home = std::getenv("HOME");
@@ -64,6 +66,26 @@ int main(int argc, char **argv) {
         std::fprintf(stderr, "phoenixd: cannot create %s: %s\n", data.c_str(), std::strerror(errno));
         return 1;
     }
+    if (check) {  // its own log, so that it never writes over a running engine's
+        const std::string log_path = data + "/check.log";
+        struct stat st;
+        if (::stat(log_path.c_str(), &st) == 0 && st.st_size > 256 * 1024) ::unlink(log_path.c_str());
+        if (!phx::set_log_file(log_path)) std::fprintf(stderr, "phoenixd: cannot write %s\n", log_path.c_str());
+        phx::log_info(std::string("phoenixd ") + PHX_VERSION + ": check, data in " + data);
+#ifdef __QNX__
+        const std::string ca = "app/native/assets/cacert.pem";
+        phx::http_set_ca_file(::access(ca.c_str(), R_OK) == 0 ? ca : data + "/../" + ca);
+#endif
+        return phx::run_check(data);
+    }
+
+    // SIGINT/SIGTERM go to one thread that stops the dispatcher; blocked before any other thread.
+    sigset_t sigs;
+    sigemptyset(&sigs);
+    sigaddset(&sigs, SIGINT);
+    sigaddset(&sigs, SIGTERM);
+    pthread_sigmask(SIG_BLOCK, &sigs, nullptr);
+
     const std::string log_path = data + "/phoenixd.log";
     if (!phx::set_log_file(log_path)) std::fprintf(stderr, "phoenixd: cannot write %s\n", log_path.c_str());
     phx::log_info(std::string("phoenixd ") + PHX_VERSION + ", data in " + data);

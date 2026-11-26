@@ -7,7 +7,7 @@
 #include <QVariant>
 
 // The UI's own settings (settings.ini in the data folder): blurNsfw, videoHeight, textSize, feed,
-// sort.<path>.
+// sort.<path>, checkMinutes.
 class Prefs : public QObject
 {
     Q_OBJECT

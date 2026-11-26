@@ -139,6 +139,14 @@ Page {
         }
         if (first) {
             page.phase = rows.isEmpty() ? "empty" : "ok";
+            // The newest received message now on screen: the check need not tell of it.
+            if (page.view != "sent" && made.length > 0) {
+                var newest = 0;
+                for (var j = 0; j < made.length; j ++) {
+                    newest = Math.max(newest, made[j].m.created);
+                }
+                checker.seen(newest);
+            }
         }
     }
 
@@ -180,6 +188,7 @@ Page {
     // ---- loading -----------------------------------------------------------------------------
 
     function load() {
+        checker.clear();
         page.reqId = "";
         page.moreId = "";
         rows.clear();
@@ -429,15 +438,8 @@ Page {
                 page.load();
             }
         }
-        Label {
-            visible: page.phase == "empty"
-            text: page.emptyText()
-            textFormat: TextFormat.Plain
-            horizontalAlignment: HorizontalAlignment.Center
-            topMargin: ui.du(4)
-            textStyle.color: Color.create("#969696")
-        }
-        // The list (or the page's content) fills what is left; the spinner lies over it, in the middle.
+        // The list (or the page's content) fills what is left; the spinner and the empty note lie
+        // over it, in the middle.
         Container {
             layoutProperties: StackLayoutProperties {
                 spaceQuota: 1
@@ -501,6 +503,14 @@ Page {
                 verticalAlignment: VerticalAlignment.Center
                 preferredWidth: ui.du(8)
                 preferredHeight: ui.du(8)
+            }
+            Label {
+                visible: page.phase == "empty"
+                text: page.emptyText()
+                textFormat: TextFormat.Plain
+                horizontalAlignment: HorizontalAlignment.Center
+                verticalAlignment: VerticalAlignment.Center
+                textStyle.color: Color.create("#969696")
             }
         }
     }

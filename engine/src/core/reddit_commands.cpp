@@ -34,11 +34,7 @@ std::string env_or(const char *name, const char *dflt) {
 struct Reddit {
     Reddit(Dispatcher &dispatcher, const std::string &data)
         : d(dispatcher), session([&] {
-              reddit::Config c;
-              c.data_dir = data;
-              c.version = PHX_VERSION;
-              c.www = env_or("PHX_REDDIT_WWW", "https://www.reddit.com");     // tests point these at
-              c.oauth = env_or("PHX_REDDIT_OAUTH", "https://oauth.reddit.com");  // a loopback server
+              reddit::Config c = reddit_config(data);
               c.on_account = [this](const std::string &fields) { emit(fields); };
               return c;
           }()) {}
@@ -113,6 +109,15 @@ bool needs_account(const std::string &path) {
 std::string strip_braces(const std::string &obj) { return obj.size() >= 2 ? obj.substr(1, obj.size() - 2) : ""; }
 
 }  // namespace
+
+reddit::Config reddit_config(const std::string &data_dir) {
+    reddit::Config c;
+    c.data_dir = data_dir;
+    c.version = PHX_VERSION;
+    c.www = env_or("PHX_REDDIT_WWW", "https://www.reddit.com");     // tests point these at
+    c.oauth = env_or("PHX_REDDIT_OAUTH", "https://oauth.reddit.com");  // a loopback server
+    return c;
+}
 
 std::shared_ptr<void> register_reddit_commands(Dispatcher &d, const std::string &data_dir) {
     auto owner = std::make_shared<Reddit>(d, data_dir);

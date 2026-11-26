@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(phoenix LANGUAGES C CXX VERSION 1.0.0)
+project(phoenix LANGUAGES C CXX VERSION 1.1.0)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -115,6 +115,8 @@ foreach(m ${PHX_MODULES})
     target_link_libraries(net ${vis} phx_curl)
   elseif(m STREQUAL "media")
     target_link_libraries(media ${vis} webp ${PHX_ZLIB})
+  elseif(m STREQUAL "core" AND PHX_BB10)
+    target_link_libraries(core ${vis} bps)  # the check's notification (src/core/check.cpp)
   endif()
 endforeach()
 
